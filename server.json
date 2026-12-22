@@ -1,0 +1,45 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.M7MEDpro/pinlint",
+  "description": "Static hardware pinout & GPIO safety linter MCP server for Arduino, ESP32, ESP32-S3, ESP32-C3, ESP8266, RP2040, PlatformIO, and ESPHome.",
+  "repository": {
+    "url": "https://github.com/M7MEDpro/pinlint",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registry_type": "pypi",
+      "registry_base_url": "https://pypi.org",
+      "identifier": "pinlint",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "package_arguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "lint_code",
+      "description": "Statically lint Arduino/ESP32/RP2040/ESP8266 C/C++ or ESPHome YAML source code for pinout and electrical safety bugs."
+    },
+    {
+      "name": "lint_path",
+      "description": "Lint a file or directory (auto-detecting board from platformio.ini or ESPHome YAML when omitted)."
+    },
+    {
+      "name": "list_boards",
+      "description": "List all supported microcontroller boards and their aliases."
+    },
+    {
+      "name": "get_board_pinout",
+      "description": "Return detailed GPIO capability constraints (input-only, flash, strapping, ADC2, PWM, UART0) for a target board."
+    }
+  ]
+}

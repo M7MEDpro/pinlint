@@ -1,0 +1,47 @@
+name: "pinlint"
+description: "Static hardware pinout and GPIO safety linter for Arduino, ESP32, RP2040, ESP8266, PlatformIO & ESPHome."
+branding:
+  icon: "cpu"
+  color: "blue"
+
+inputs:
+  path:
+    description: "File or directory to lint"
+    required: false
+    default: "."
+  board:
+    description: "Target board ID (e.g., esp32, esp32-s3, esp32-c3, esp8266, arduino-uno, arduino-nano, rp2040). Auto-detected from platformio.ini / ESPHome YAML when omitted."
+    required: false
+    default: ""
+  ignore:
+    description: "Comma-separated rule codes to ignore (e.g., PL005,PL009)"
+    required: false
+    default: ""
+  strict:
+    description: "Fail the workflow on warnings as well as errors"
+    required: false
+    default: "false"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Run pinlint
+      shell: bash
+      run: |
+        python -m pip install --quiet "${{ github.action_path }}"
+        ARGS=("check" "${{ inputs.path }}" "--format" "github")
+        if [ -n "${{ inputs.board }}" ]; then
+          ARGS+=("--board" "${{ inputs.board }}")
+        fi
+        if [ -n "${{ inputs.ignore }}" ]; then
+          ARGS+=("--ignore" "${{ inputs.ignore }}")
+        fi
+        if [ "${{ inputs.strict }}" = "true" ]; then
+          ARGS+=("--strict")
+        fi
+        pinlint "${ARGS[@]}"

@@ -1,0 +1,81 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pinlint"
+version = "0.1.0"
+description = "Static hardware pinout and GPIO safety linter for Arduino, ESP32, ESP32-S3, ESP32-C3, ESP8266, RP2040, PlatformIO, and ESPHome — CLI, MCP Server, Agent Skill & GitHub Action."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "M7MEDpro", url = "https://github.com/M7MEDpro" },
+]
+keywords = [
+    "arduino",
+    "esp32",
+    "esp32-s3",
+    "esp32-c3",
+    "esp8266",
+    "rp2040",
+    "raspberry-pi-pico",
+    "gpio",
+    "pinout",
+    "linter",
+    "static-analysis",
+    "embedded",
+    "iot",
+    "hardware",
+    "platformio",
+    "esphome",
+    "adc2",
+    "pwm",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "agent-skill",
+    "claude",
+    "cursor",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+    "Topic :: System :: Hardware",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/M7MEDpro/pinlint"
+Repository = "https://github.com/M7MEDpro/pinlint"
+Issues = "https://github.com/M7MEDpro/pinlint/issues"
+Documentation = "https://github.com/M7MEDpro/pinlint#readme"
+
+[project.scripts]
+pinlint = "pinlint.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pinlint"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
