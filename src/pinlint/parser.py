@@ -295,12 +295,18 @@ def detect_esphome_board(source: str) -> str | None:
         v = variant.group(1).lower()
         if "s3" in v:
             return "esp32-s3"
+        if "s2" in v:
+            return "esp32-s2"
+        if "c6" in v:
+            return "esp32-c6"
         if "c3" in v:
             return "esp32-c3"
     if re.search(r"^esp32:", source, re.MULTILINE):
         return "esp32"
     if re.search(r"^esp8266:", source, re.MULTILINE):
         return "esp8266"
+    if re.search(r"^rp2350:", source, re.MULTILINE):
+        return "rp2350"
     if re.search(r"^rp2040:", source, re.MULTILINE):
         return "rp2040"
     return None

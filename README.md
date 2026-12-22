@@ -4,6 +4,7 @@
 
 *Like `ruff`, but for your microcontroller pins — catch bootloops, input-only outputs, `ADC2` + WiFi bugs, strapping pin traps, and GPIO conflicts **before** you flash.*
 
+[![CI](https://github.com/M7MEDpro/pinlint/actions/workflows/ci.yml/badge.svg)](https://github.com/M7MEDpro/pinlint/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](pyproject.toml)
@@ -150,17 +151,24 @@ jobs:
 
 ---
 
-## Supported Boards
+## Supported Boards (14)
 
 | Board ID | Name | Common Aliases |
 |---|---|---|
 | `esp32` | ESP32 DevKit (WROOM-32) | `esp32dev`, `esp32-wroom-32`, `nodemcu-32s`, `lolin32` |
 | `esp32-s3` | ESP32-S3 DevKitC | `esp32s3`, `esp32-s3-devkitc-1`, `esp32s3box` |
+| `esp32-s2` | ESP32-S2 DevKit / Mini | `esp32s2`, `esp32-s2-saola-1`, `lolin_s2_mini` |
 | `esp32-c3` | ESP32-C3 DevKit / SuperMini | `esp32c3`, `esp32-c3-supermini`, `lolin_c3_mini` |
+| `esp32-c6` | ESP32-C6 DevKit | `esp32c6`, `esp32-c6-devkitc-1`, `esp32-c6-devkitm-1` |
 | `esp8266` | ESP8266 (NodeMCU / Wemos D1 Mini) | `nodemcuv2`, `d1_mini`, `wemos_d1_mini`, `esp12e` |
 | `arduino-uno` | Arduino Uno (ATmega328P) | `uno`, `arduino_uno`, `atmega328p` |
 | `arduino-nano` | Arduino Nano (ATmega328P) | `nano`, `nanoatmega328`, `nanoatmega328new` |
+| `arduino-mega` | Arduino Mega 2560 | `mega`, `mega2560`, `megaatmega2560` |
+| `arduino-leonardo` | Arduino Leonardo / Pro Micro (ATmega32U4) | `leonardo`, `promicro`, `atmega32u4` |
 | `rp2040` | Raspberry Pi Pico (RP2040) | `pico`, `rpipico`, `pico_w`, `rp2040-zero` |
+| `rp2350` | Raspberry Pi Pico 2 (RP2350) | `pico2`, `rpipico2`, `pico2_w` |
+| `stm32-bluepill` | STM32F103C8T6 Blue Pill | `bluepill`, `bluepill_f103c8`, `stm32f103`, `stm32` |
+| `teensy40` | Teensy 4.0 / 4.1 | `teensy`, `teensy41`, `teensy-4.0`, `teensy-4.1` |
 
 Inspect any board's exact GPIO table from the terminal:
 

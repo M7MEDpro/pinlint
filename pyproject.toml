@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pinlint"
-version = "0.1.0"
+version = "0.2.0"
 description = "Static hardware pinout and GPIO safety linter for Arduino, ESP32, ESP32-S3, ESP32-C3, ESP8266, RP2040, PlatformIO, and ESPHome — CLI, MCP Server, Agent Skill & GitHub Action."
 readme = "README.md"
 license = { file = "LICENSE" }

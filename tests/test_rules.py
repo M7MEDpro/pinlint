@@ -99,3 +99,35 @@ def test_pl009_uart0_pin_warning() -> None:
 def test_unknown_board_raises_value_error() -> None:
     with pytest.raises(ValueError, match="Unknown board"):
         lint_source("void setup() {}", board="potato-mcu")
+
+
+def test_new_boards_constraints() -> None:
+    # Arduino Mega 2560: pin 22 is not PWM, pin 44 is PWM, A15 (69) is ADC.
+    assert "PL007" in _rules("void setup() { analogWrite(22, 128); }", "arduino-mega")
+    assert _rules("void setup() { analogWrite(44, 128); }", "arduino-mega") == []
+    assert _rules("void loop() { analogRead(A15); }", "arduino-mega") == []
+
+    # Arduino Leonardo / Pro Micro: pin 4 is ADC, pin 2 is not PWM.
+    assert _rules("void loop() { analogRead(4); }", "arduino-leonardo") == []
+    assert "PL007" in _rules("void setup() { analogWrite(2, 128); }", "arduino-leonardo")
+
+    # ESP32-S2: GPIO 46 is input-only; ADC2 + WiFi triggers PL004.
+    assert "PL003" in _rules("void setup() { pinMode(46, OUTPUT); }", "esp32-s2")
+    assert "PL004" in _rules("#include <WiFi.h>\nvoid loop() { analogRead(11); }", "esp32-s2")
+
+    # ESP32-C6: GPIO 8 is strapping, GPIO 0-6 are ADC1 (no WiFi conflict).
+    assert "PL005" in _rules("void setup() { pinMode(8, OUTPUT); }", "esp32-c6")
+    assert _rules("#include <WiFi.h>\nvoid loop() { analogRead(0); }", "esp32-c6") == []
+
+    # RP2350 (Pico 2): GP2 is not ADC, GP26 is ADC.
+    assert "PL008" in _rules("void loop() { analogRead(2); }", "rp2350")
+    assert _rules("void loop() { analogRead(26); }", "rp2350") == []
+
+    # STM32 Blue Pill: PA0 is ADC, PC13 is onboard LED, PB2 is BOOT1 strapping.
+    assert _rules("void loop() { analogRead(PA0); }", "stm32-bluepill") == []
+    assert _rules("void setup() { pinMode(PC13, OUTPUT); }", "stm32-bluepill") == []
+    assert "PL005" in _rules("void setup() { pinMode(PB2, OUTPUT); }", "stm32-bluepill")
+
+    # Teensy 4.0/4.1: A0 (14) is ADC, pin 16 is not PWM.
+    assert _rules("void loop() { analogRead(A0); }", "teensy40") == []
+    assert "PL007" in _rules("void setup() { analogWrite(16, 128); }", "teensy40")

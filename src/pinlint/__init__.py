@@ -4,7 +4,7 @@ from pinlint.boards import BOARDS, BoardSpec, resolve_board
 from pinlint.engine import lint_file, lint_path, lint_source
 from pinlint.rules import RULE_CATALOG, Diagnostic
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "BOARDS",

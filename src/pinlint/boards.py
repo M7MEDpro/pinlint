@@ -303,6 +303,181 @@ BOARDS: dict[str, BoardSpec] = {
         },
         notes="All GPIO 0-28 support PWM. Only GP26, GP27, and GP28 are exposed ADC inputs.",
     ),
+    "rp2350": BoardSpec(
+        id="rp2350",
+        name="Raspberry Pi Pico 2 (RP2350)",
+        aliases=("pico2", "rpipico2", "raspberry-pi-pico-2", "pico2_w"),
+        valid_pins=_RP2040_VALID,
+        input_only_pins=frozenset(),
+        flash_pins=frozenset(),
+        strapping_pins=frozenset(),
+        adc_pins=frozenset({26, 27, 28}),
+        adc2_pins=frozenset(),
+        pwm_pins=_RP2040_VALID,
+        uart0_pins=frozenset({0, 1}),
+        pin_aliases={
+            "A0": 26,
+            "A1": 27,
+            "A2": 28,
+            "LED_BUILTIN": 25,
+            "SDA": 4,
+            "SCL": 5,
+            "TX": 0,
+            "RX": 1,
+        },
+        notes="All GPIO 0-28 support PWM. Only GP26, GP27, and GP28 are exposed ADC inputs.",
+    ),
+    "esp32-s2": BoardSpec(
+        id="esp32-s2",
+        name="ESP32-S2 DevKit / Mini",
+        aliases=("esp32s2", "esp32-s2-saola-1", "lolin_s2_mini", "esp32s2mini"),
+        valid_pins=frozenset(range(0, 22)) | frozenset(range(26, 47)),
+        input_only_pins=frozenset({46}),
+        flash_pins=frozenset(range(26, 33)),
+        strapping_pins=frozenset({0, 45, 46}),
+        adc_pins=frozenset(range(1, 21)),
+        adc2_pins=frozenset(range(11, 21)),
+        pwm_pins=(frozenset(range(0, 22)) | frozenset(range(33, 46))),
+        uart0_pins=frozenset({43, 44}),
+        pin_aliases={
+            "SDA": 8,
+            "SCL": 9,
+            "TX": 43,
+            "RX": 44,
+            "LED_BUILTIN": 15,
+        },
+        notes=(
+            "GPIO 46 is input-only with no internal pull-up/pull-down. "
+            "GPIO 26-32 are SPI Flash. ADC2 (11-20) conflicts with WiFi."
+        ),
+    ),
+    "esp32-c6": BoardSpec(
+        id="esp32-c6",
+        name="ESP32-C6 DevKit",
+        aliases=("esp32c6", "esp32-c6-devkitc-1", "esp32-c6-devkitm-1"),
+        valid_pins=frozenset(range(0, 24)),
+        input_only_pins=frozenset(),
+        flash_pins=frozenset(),
+        strapping_pins=frozenset({4, 5, 8, 9, 15}),
+        adc_pins=frozenset(range(0, 7)),
+        adc2_pins=frozenset(),
+        pwm_pins=frozenset(range(0, 24)),
+        uart0_pins=frozenset({16, 17}),
+        pin_aliases={
+            "SDA": 6,
+            "SCL": 7,
+            "TX": 16,
+            "RX": 17,
+            "LED_BUILTIN": 8,
+        },
+        notes=(
+            "ESP32-C6 has a single ADC1 (GPIO 0-6) and no ADC2 conflict with WiFi. "
+            "GPIO 4, 5, 8, 9, and 15 are strapping pins."
+        ),
+    ),
+    "arduino-mega": BoardSpec(
+        id="arduino-mega",
+        name="Arduino Mega 2560",
+        aliases=("mega", "mega2560", "megaatmega2560", "arduino_mega"),
+        valid_pins=frozenset(range(0, 70)),
+        input_only_pins=frozenset(),
+        flash_pins=frozenset(),
+        strapping_pins=frozenset(),
+        adc_pins=frozenset(range(54, 70)),
+        adc2_pins=frozenset(),
+        pwm_pins=frozenset(range(2, 14)) | frozenset({44, 45, 46}),
+        uart0_pins=frozenset({0, 1}),
+        pin_aliases={
+            **{f"A{i}": 54 + i for i in range(16)},
+            "SDA": 20,
+            "SCL": 21,
+            "LED_BUILTIN": 13,
+            "SS": 53,
+            "MOSI": 51,
+            "MISO": 50,
+            "SCK": 52,
+        },
+        notes=(
+            "Hardware PWM is available on pins 2-13 and 44-46. "
+            "Analog inputs A0-A15 map to pins 54-69. Pins 0 and 1 are USB Serial."
+        ),
+    ),
+    "arduino-leonardo": BoardSpec(
+        id="arduino-leonardo",
+        name="Arduino Leonardo / Pro Micro (ATmega32U4)",
+        aliases=("leonardo", "promicro", "sparkfun_promicro16", "atmega32u4"),
+        valid_pins=frozenset(range(0, 14)) | frozenset(range(18, 24)),
+        input_only_pins=frozenset(),
+        flash_pins=frozenset(),
+        strapping_pins=frozenset(),
+        adc_pins=frozenset({4, 6, 8, 9, 10, 12, 18, 19, 20, 21, 22, 23}),
+        adc2_pins=frozenset(),
+        pwm_pins=frozenset({3, 5, 6, 9, 10, 11, 13}),
+        uart0_pins=frozenset({0, 1}),
+        pin_aliases={
+            **{f"A{i}": 18 + i for i in range(6)},
+            "SDA": 2,
+            "SCL": 3,
+            "LED_BUILTIN": 13,
+        },
+        notes=(
+            "Hardware PWM: 3, 5, 6, 9, 10, 11, 13. "
+            "Pins 0 and 1 are Serial1 TX/RX; USB CDC is separate."
+        ),
+    ),
+    "stm32-bluepill": BoardSpec(
+        id="stm32-bluepill",
+        name="STM32F103C8T6 Blue Pill",
+        aliases=("bluepill", "bluepill_f103c8", "stm32f103", "stm32"),
+        valid_pins=frozenset(range(0, 35)),
+        input_only_pins=frozenset(),
+        flash_pins=frozenset(),
+        strapping_pins=frozenset({18}),  # PB2 / BOOT1
+        adc_pins=frozenset(range(0, 8)) | frozenset({16, 17}),  # PA0-PA7, PB0-PB1
+        adc2_pins=frozenset(),
+        pwm_pins=frozenset({0, 1, 2, 3, 6, 7, 8, 9, 10, 16, 17, 22, 23, 24, 25}),
+        uart0_pins=frozenset({9, 10}),  # PA9 (TX), PA10 (RX)
+        pin_aliases={
+            **{f"PA{i}": i for i in range(16)},
+            **{f"PB{i}": 16 + i for i in range(16)},
+            "PC13": 32,
+            "PC14": 33,
+            "PC15": 34,
+            "LED_BUILTIN": 32,
+            "SDA": 23,  # PB7
+            "SCL": 22,  # PB6
+            "TX": 9,  # PA9
+            "RX": 10,  # PA10
+        },
+        notes=(
+            "Encoded indices: PA0-PA15 (0-15), PB0-PB15 (16-31), PC13-PC15 (32-34). "
+            "PB2 is BOOT1 strapping pin; PC13 is the onboard active-low LED."
+        ),
+    ),
+    "teensy40": BoardSpec(
+        id="teensy40",
+        name="Teensy 4.0 / 4.1",
+        aliases=("teensy", "teensy41", "teensy-4.0", "teensy-4.1", "teensy4"),
+        valid_pins=frozenset(range(0, 40)),
+        input_only_pins=frozenset(),
+        flash_pins=frozenset(),
+        strapping_pins=frozenset(),
+        adc_pins=frozenset(range(14, 28)),
+        adc2_pins=frozenset(),
+        pwm_pins=(
+            frozenset(range(0, 16)) | frozenset({18, 19, 22, 23, 24, 25, 28, 29, 33, 36, 37})
+        ),
+        uart0_pins=frozenset({0, 1}),
+        pin_aliases={
+            **{f"A{i}": 14 + i for i in range(14)},
+            "LED_BUILTIN": 13,
+            "SDA": 18,
+            "SCL": 19,
+            "TX": 1,
+            "RX": 0,
+        },
+        notes=("Analog inputs A0-A13 map to pins 14-27. GPIO are 3.3V only (not 5V tolerant)."),
+    ),
 }
 
 

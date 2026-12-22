@@ -12,7 +12,7 @@ from pinlint.engine import lint_path, lint_source
 
 PROTOCOL_VERSION = "2024-11-05"
 SERVER_NAME = "pinlint"
-SERVER_VERSION = "0.1.0"
+SERVER_VERSION = "0.2.0"
 
 TOOLS: list[dict[str, Any]] = [
     {
